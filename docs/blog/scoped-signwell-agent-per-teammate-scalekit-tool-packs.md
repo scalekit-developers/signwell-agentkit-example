@@ -11,17 +11,17 @@ read_time: "7 min read"
 
 # Give Every Teammate a Scoped SignWell Agent with Scalekit Tool Packs
 
-Your SignWell API key is enough to automate eSignature for yourself. It stops being enough when a whole team, or every user of your product, wants an agent that sends and tracks documents. Each agent needs to know whose SignWell account to use, which tools it may call, and how it works next to the other apps in the same job, such as a CRM.
+Your SignWell API key is enough to automate eSignature for yourself. It stops being enough when a whole team, or every user of your product, wants an agent that sends and tracks documents. Each agent needs to know who it acts as in SignWell, which tools it may call, and how it works next to the other apps in the same job, such as a CRM.
 
 Scalekit solves this with [tool packs](https://www.scalekit.com/tool-packs). A tool pack is one URL that exposes the tools you choose from SignWell and other apps. In the Scalekit [docs](https://docs.scalekit.com/agentkit/mcp/overview/) and API, a tool pack is called a Virtual MCP server. Each user's agent connects with a short-lived token that acts as that user, with their own SignWell credentials and, if you want, read-only access.
 
-This guide sets one up in Node.js and TypeScript. By the end, two users run the same agent and each one acts in their own SignWell account.
+This guide sets one up in Node.js and TypeScript. By the end, two users run the same agent and each one acts as themselves in SignWell.
 
-Prerequisite: a SignWell account with API access and a template to send. You also need a Scalekit account and Node.js 20.9 or newer. The examples add HubSpot as the CRM. SignWell also has its own MCP server for your personal AI client, covered in our [MCP setup guide](https://www.signwell.com/resources/signwell-mcp-ai-esignature/).
+Prerequisite: a SignWell account (API access is included on every plan, including Free) and a template to send. You also need a Scalekit account and Node.js 20.9 or newer. The examples add HubSpot as the CRM. SignWell also has its own MCP server for your personal AI client, covered in our [MCP setup guide](https://www.signwell.com/resources/signwell-mcp-ai-esignature/).
 
 ## Why a team agent needs more than one API key
 
-A SignWell API key belongs to one account. You copy it from Settings, then API. That works when you are the only user. A team agent raises four questions:
+A SignWell API key acts as the person who created it. You create keys in Settings, then API, under API Keys. That works when you are the only user, but every teammate whose agent uses your key acts as you. A team agent raises four questions:
 
 - Whose key does each run use?
 - Where are the keys stored?
@@ -50,6 +50,8 @@ A tool pack sits on top of the connections. You create one per agent role, and e
 - Prompts stay smaller, because fewer tools go into the model's context.
 - One definition serves every user, and each run's token is bound to one user and that user's connected accounts.
 - A read-only token on the same server limits a run to tools that change nothing.
+
+Scalekit enforces these limits, not SignWell. A SignWell API key carries the full permissions of the user who created it, so the tool pack and session token are what keep an agent scoped.
 
 ## Step 1: Create the connections
 
@@ -87,7 +89,7 @@ const { link } = await actions.getAuthorizationLink({
 console.log('Send this link to the user:', link);
 ```
 
-The user opens the link and pastes their SignWell API key. They copy it from Settings, then API, in SignWell, and they do this once. Check the result before you run an agent for them:
+The user opens the link and pastes their SignWell API key. They should create a dedicated key for this integration: in SignWell, go to Settings, then API, click Create Key, and give it a clear name such as "Scalekit." On team workspaces, only owners, admins and managers can create keys. They do this once. Check the result before you run an agent for them:
 
 ```ts
 const { connectedAccounts } = await actions.listConnectedAccounts({
@@ -114,7 +116,7 @@ const result = await actions.executeTool({
 console.log(result.data);
 ```
 
-`signwell_get_me` returns the account information tied to the API key, so it shows whose account answered. Repeat the authorization step for `user_456` and run the same call. You get a different account back. Both users went through one connection, and each one's key stayed with Scalekit.
+`signwell_get_me` returns the SignWell user who owns the API key, so it shows who answered. Repeat the authorization step for `user_456` and run the same call. You get a different user back. Both users went through one connection, and each one's key stayed with Scalekit.
 
 ## Step 4: Create a tool pack for one agent role
 
@@ -193,12 +195,14 @@ Sending a document is the step that cannot be undone. The sample app below puts 
 
 A tool pack maps up to 25 connections, and two connections cannot map tools with the same name. For agents that need more, Scalekit offers a mode where the agent searches for tools instead of listing them all.
 
+Removing a teammate from a SignWell workspace deletes their API keys, so any agent runs tied to their connected account stop working. Plan for this when someone leaves.
+
 ## Where this goes next
 
 We did not build the full agent in this guide. [SignWell Contract Desk](https://github.com/scalekit-developers/signwell-agentkit-example) does. It is an open-source Next.js app that sends SignWell agreements to the contacts on your HubSpot deals. Each sender connects their own accounts, and the agent asks for approval before it sends.
 
 ![The Contract Desk asking for approval before sending an agreement](../screenshots/confirm-send.png)
 
-To check the main claim, run Step 3 for two identifiers and compare the accounts that `signwell_get_me` returns. They should be two different SignWell accounts, reached through one connection.
+To check the main claim, run Step 3 for two identifiers and compare the users that `signwell_get_me` returns. They should be two different SignWell users, reached through one connection.
 
 For more, read the Scalekit docs, where tool packs are called Virtual MCP servers: [how they work](https://docs.scalekit.com/agentkit/mcp/overview/), [creating a Virtual MCP server](https://docs.scalekit.com/agentkit/mcp/configure-mcp-server/), [minting session tokens](https://docs.scalekit.com/agentkit/mcp/session-tokens/) and [limiting an agent to read-only tools](https://docs.scalekit.com/agentkit/mcp/read-only-tokens/). For the SignWell side, see the [SignWell API reference](https://developers.signwell.com).
