@@ -17,7 +17,7 @@
     "@ai-sdk/anthropic": "4.0.110",
     "@ai-sdk/openai": "4.0.125",
     "@ai-sdk/react": "4.0.188",
-    "@scalekit-sdk/node": "2.23.0",
+    "@scalekit-sdk/node": "^2.24.0",
     "@streamdown/cjk": "^1.0.5",
     "@streamdown/code": "^2.0.1",
     "@streamdown/math": "^1.0.4",
@@ -42,7 +42,7 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
