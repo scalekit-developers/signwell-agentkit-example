@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "SignWell Contract Desk",
-  description: "Send SignWell Agreements to HubSpot Deal contacts with an AI agent, through Scalekit AgentKit.",
+  description: "Send SignWell Agreements to HubSpot Deal contacts with an AI agent, through Scalekit.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

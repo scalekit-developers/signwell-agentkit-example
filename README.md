@@ -2,7 +2,7 @@
 
 ![The Contract Desk asking for approval before sending an Agreement, with the Recipient, Template and Deal and Decline and Send Agreement buttons](docs/screenshots/confirm-send.png)
 
-A chat agent that sends SignWell Agreements to the contacts on your HubSpot Deals. It's built with the [Vercel AI SDK](https://ai-sdk.dev) and [Scalekit AgentKit](https://docs.scalekit.com/agentkit/overview/). Each Sender connects their own SignWell and HubSpot accounts, and the agent acts as that Sender without ever seeing their credentials.
+A chat agent that sends SignWell Agreements to the contacts on your HubSpot Deals. It's built with the [Vercel AI SDK](https://ai-sdk.dev) and [Scalekit](https://docs.scalekit.com/agentkit/overview/). Each Sender connects their own SignWell and HubSpot accounts, and the agent acts as that Sender without ever seeing their credentials.
 
 Scalekit provides auth and actions on behalf of users, with 1,100+ connectors and 55,000+ tools.
 
@@ -273,7 +273,7 @@ The check only proves the call works. Open HubSpot and confirm the connected acc
 
 ## Learn more
 
-- [Scalekit AgentKit overview](https://docs.scalekit.com/agentkit/overview/)
+- [Scalekit overview](https://docs.scalekit.com/agentkit/overview/)
 - [SignWell connector](https://docs.scalekit.com/agentkit/connectors/signwell/)
 - [HubSpot connector](https://docs.scalekit.com/agentkit/connectors/hubspot/)
 - [SignWell API reference](https://developers.signwell.com/reference)
